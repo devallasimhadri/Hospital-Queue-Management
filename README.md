@@ -1,3 +1,17 @@
+![image alt](https://github.com/devallasimhadri/Hospital-Queue-Management/blob/adde902b208fe17e9861358aba19e0941ce204aa/static/images/home.png)
+
+![image alt](https://github.com/devallasimhadri/Hospital-Queue-Management/blob/adde902b208fe17e9861358aba19e0941ce204aa/static/images/departments.png)
+
+![image alt](https://github.com/devallasimhadri/Hospital-Queue-Management/blob/adde902b208fe17e9861358aba19e0941ce204aa/static/images/doctor%20_ashboard.png)
+
+![image alt](https://github.com/devallasimhadri/Hospital-Queue-Management/blob/adde902b208fe17e9861358aba19e0941ce204aa/static/images/doctors%20by%20departments.png)
+
+![image alt](https://github.com/devallasimhadri/Hospital-Queue-Management/blob/adde902b208fe17e9861358aba19e0941ce204aa/static/images/patient_dashoard%20.png)
+
+
+
+
+
 ## 📌 Overview  
 
 The **Hospital Queue Management System** is a complete appointment booking and queue management web application.  
