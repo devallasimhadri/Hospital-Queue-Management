@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="mb-4">{{ department.name }} Doctors</h3>
+
+    <div class="row">
+        {% for doctor in doctors %}
+            <div class="col-md-4 mb-4">
+                <div class="card hover-card h-100 shadow-sm border-0 rounded-4 p-3 text-center">
+                    <h5 class="card-title fw-bold">{{ doctor.user.username }}</h5>
+                    
+                    <p class="card-text">
+                        Department: 
+                        {% if doctor.department %}
+                            {{ doctor.department.name }}
+                        {% else %}
+                            <span class="text-muted">No Department</span>
+                        {% endif %}
+                    </p>
+
+                    <p class="card-text">
+                        Available Days: 
+                        {% if doctor.available_days %}
+                            {% for day in doctor.available_days %}
+                                <span class="badge bg-info text-dark">{{ day }}</span>
+                            {% endfor %}
+                        {% else %}
+                            <span class="text-muted">Not set</span>
+                        {% endif %}
+                    </p>
+
+                    {% if user.is_authenticated and user.role == 'patient' %}
+                        <a href="{% url 'book-appointment' %}?doctor={{ doctor.user.id }}" class="btn btn-success mt-2">Book Appointment</a>
+                    {% else %}
+                        <button class="btn btn-secondary mt-2" disabled>Book Appointment</button>
+                    {% endif %}
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <p class="text-muted">No doctors available in this department.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

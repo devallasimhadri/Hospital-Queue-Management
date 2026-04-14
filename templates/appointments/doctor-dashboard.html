@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4">Doctor Dashboard</h2>
+  <div class="row">
+    {% for app in appointments %}
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{{ app.patient.username }}</h5>
+          <p class="card-text">Date: {{ app.date }}<br>Time: {{ app.time }}<br>Reason: {{ app.reason }}</p>
+          <p>Status: <span class="badge 
+              {% if app.status == 'pending' %}bg-warning
+              {% elif app.status == 'in_progress' %}bg-primary
+              {% elif app.status == 'completed' %}bg-success
+              {% endif %}">
+              {{ app.status|capfirst }}
+          </span></p>
+          <a href="{% url 'update-status' app.id 'in_progress' %}" class="btn btn-sm btn-primary">In Progress</a>
+          <a href="{% url 'update-status' app.id 'completed' %}" class="btn btn-sm btn-success">Completed</a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+      <p>No appointments assigned.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

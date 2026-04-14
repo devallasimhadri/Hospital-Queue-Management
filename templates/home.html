@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<div class="text-center mb-5">
+    <h1 class="display-4 fw-bold">Hospital Queue Management</h1>
+    <p class="lead">Book appointments, check your queue, and stay updated in real-time.</p>
+</div>
+
+<!-- Patient / Doctor Cards -->
+<div class="row text-center mb-5">
+    {% if user.is_authenticated %}
+        {% if user.role == 'patient' %}
+            <!-- Book Appointment Card -->
+            <div class="col-md-4 mb-4">
+                <div class="card hover-card border-0 rounded-4 shadow-sm">
+                    <div class="card-body">
+                        <i class="bi bi-calendar-check display-4 text-primary mb-3"></i>
+                        <h5 class="card-title fw-bold">Book Appointment</h5>
+                        <p class="card-text">Book your appointment with doctors easily.</p>
+                        <a href="{% url 'book-appointment' %}" class="btn btn-gradient mt-2">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Queue Card -->
+            <div class="col-md-4 mb-4">
+                <div class="card hover-card border-0 rounded-4 shadow-sm">
+                    <div class="card-body">
+                        <i class="bi bi-people-fill display-4 text-info mb-3"></i>
+                        <h5 class="card-title fw-bold">My Queue</h5>
+                        <p class="card-text">Check your upcoming appointments and status.</p>
+                        <a href="{% url 'appointment-list' %}" class="btn btn-gradient mt-2">View Queue</a>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Doctor Dashboard Card -->
+        <div class="col-md-4 mb-4">
+            <div class="card hover-card border-0 rounded-4 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-person-badge display-4 text-success mb-3"></i>
+                    <h5 class="card-title fw-bold">Doctor Dashboard</h5>
+                    <p class="card-text">Manage patient appointments easily.</p>
+                    {% if user.role == 'doctor' %}
+                        <a href="{% url 'doctor-dashboard' %}" class="btn btn-gradient mt-2">Go to Dashboard</a>
+                    {% else %}
+                        <button class="btn btn-gradient mt-2" onclick="alert('Only doctors can access the dashboard!')">Go to Dashboard</button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="col-md-12 text-center">
+            <a href="{% url 'register' %}" class="btn btn-gradient btn-lg me-2">Get Started</a>
+            <a href="{% url 'login' %}" class="btn btn-outline-primary btn-lg">Login</a>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Search Form -->
+<div class="mb-4">
+    <form method="get" action="{% url 'home' %}" class="d-flex">
+        <input type="text" name="q" class="form-control me-2" placeholder="Search doctors..." value="{{ search_query }}">
+        <button type="submit" class="btn btn-outline-success">Search</button>
+    </form>
+</div>
+
+<!-- Departments Section -->
+<h4>Departments</h4>
+<div class="row mb-5">
+    {% for dept in departments %}
+        <div class="col-md-3 mb-3">
+            <div class="card text-center p-2">
+                {% if dept.image %}
+                    <img src="{{ dept.image.url }}" class="card-img-top" style="height:120px; object-fit:cover;" alt="{{ dept.name }}">
+                {% else %}
+                    <div class="card-img-top d-flex align-items-center justify-content-center" style="height:120px; background-color:#f8f9fa;">
+                        <i class="bi bi-building text-secondary" style="font-size: 2rem;"></i>
+                    </div>
+                {% endif %}
+                <div class="card-body">
+                    <h6 class="card-title">{{ dept.name }}</h6>
+                    <a href="{% url 'department-doctors' dept.id %}" class="btn btn-sm btn-primary mt-2">View Doctors</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12 text-center">
+            <p class="text-muted">You Will Find Department Option,When You Are Going to Click on Search.</p>
+        </div>
+    {% endfor %}
+</div>
+
+<!-- Search Results -->
+{% if doctors %}
+<h4>Search Results for "{{ search_query }}"</h4>
+<div class="row">
+    {% for doctor in doctors %}
+        <div class="col-md-4 mb-4">
+            <div class="card text-center p-3">
+                <h5>{{ doctor.user.username }}</h5>
+                <p>
+                    Department: {% if doctor.department %}{{ doctor.department.name }}{% else %}No Department{% endif %}
+                </p>
+                <p>
+                    Available Days:
+                    {% if doctor.available_days %}
+                        {% for day in doctor.available_days %}
+                            <span class="badge bg-info">{{ day }}</span>
+                        {% endfor %}
+                    {% else %}
+                        Not set
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% endblock %}
